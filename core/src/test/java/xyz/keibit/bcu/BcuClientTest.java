@@ -266,13 +266,12 @@ class BcuClientTest {
         var endpoints = new ArrayList<Object>();
         server.client(
                 BcuClientConfig.builder()
-                        .customizer(
-                                port ->
-                                        endpoints.add(
-                                                port.getRequestContext()
-                                                        .get(
-                                                                jakarta.xml.ws.BindingProvider
-                                                                        .ENDPOINT_ADDRESS_PROPERTY))));
+                        .customizer(port ->
+                                endpoints.add(
+                                        port.getRequestContext()
+                                                .get(
+                                                        jakarta.xml.ws.BindingProvider
+                                                                .ENDPOINT_ADDRESS_PROPERTY))));
 
         assertEquals(
                 List.of(
