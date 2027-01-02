@@ -235,10 +235,8 @@ public final class BcuClient {
 
         return new BcuMonedasResponse(
                 monedasRes.getWsmonedasoutLinea().stream()
-                        .map(
-                                linea ->
-                                        new BcuMonedasResponse.Moneda(
-                                                linea.getCodigo(), linea.getNombre()))
+                        .map(linea ->
+                                new BcuMonedasResponse.Moneda(linea.getCodigo(), linea.getNombre()))
                         .toList());
     }
 
